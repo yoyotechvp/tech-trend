@@ -131,14 +131,23 @@ export function App() {
   // 首页
   return (
     <Layout onNavigate={navigateTo}>
-      <div className="mb-8">
-        <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
-          最新科技趋势
-        </h2>
-        <p className="text-gray-600 dark:text-gray-400">
-          探索前沿科技动态，把握未来发展方向
+      {/* 英雄区域 */}
+      <section className="mb-16 text-center">
+        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+          探索科技前沿，把握未来趋势
+        </h1>
+        <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto mb-10">
+          关注最新科技动态，了解行业发展趋势，洞察未来技术方向
         </p>
-      </div>
+        <div className="flex flex-wrap justify-center gap-4">
+          <button className="bg-gradient-to-r from-primary to-secondary text-white px-8 py-3 rounded-lg font-medium transition-all duration-300 hover:shadow-lg hover:shadow-primary/20 transform hover:-translate-y-1">
+            浏览全部文章
+          </button>
+          <button className="bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-8 py-3 rounded-lg font-medium transition-all duration-300 hover:shadow-md transform hover:-translate-y-1 border border-gray-200 dark:border-gray-700">
+            了解更多
+          </button>
+        </div>
+      </section>
 
       {/* 过滤器 */}
       <Filter 
@@ -148,14 +157,18 @@ export function App() {
       />
 
       {/* 文章卡片网格 */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {loading ? (
-          <div className="col-span-full text-center py-12">
-            加载中...
+          <div className="col-span-full text-center py-16">
+            <div className="inline-block animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary"></div>
+            <p className="mt-4 text-gray-600 dark:text-gray-400">加载中...</p>
           </div>
         ) : filteredArticles.length === 0 ? (
-          <div className="col-span-full text-center py-12">
-            暂无文章
+          <div className="col-span-full text-center py-16">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16 text-gray-400 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <p className="text-gray-600 dark:text-gray-400">暂无文章</p>
           </div>
         ) : (
           filteredArticles.map((article) => (
